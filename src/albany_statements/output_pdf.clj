@@ -7,7 +7,8 @@
             [albany-statements
              [balance :as bal]
              [cli :refer [version-tostring]]
-             [util :as u]]))
+             [util :as u]
+             [config :as config]]))
 
 (defn member-display-name
   [name-keyword]
@@ -339,8 +340,10 @@
         order-total (reduce #(+ %1 (:memcost %2)) 0 member-order)
         fname-suffix (if suffix (str "-" suffix) "")
         person-name (member-display-name member-name)
-        footer-text (str "Statement for " person-name)
-        file-name (str person-name
+        footer-text (str "Statement for " person-name " " suffix)
+        output-dir (str (:output config/config-data) "/")
+        file-name (str output-dir
+                       person-name
                        "-"
                        order-date
                        fname-suffix
@@ -380,8 +383,10 @@
         fname-suffix (if suffix (str "-" suffix) "")
         person-name (member-display-name member-name)
         display-version (string/upper-case (version-tostring version))
-        footer-text (str person-name " " display-version " order form")
-        file-name (str person-name
+        footer-text (str person-name " " display-version " order form " suffix)
+        output-dir (str (:output config/config-data) "/")
+        file-name (str output-dir
+                       person-name
                        "-"
                        order-date
                        "-OrderForm-"
